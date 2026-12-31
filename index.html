@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruleta de citas a pesar de la distancia</title>
+<meta name="claude:search" content="Ruleta que elige al azar un plan de cita a distancia para una pareja.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:95vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:20px;font:19px/1.8 Georgia,serif;text-align:center;color:#fff3f6}
+.c{width:min(90vw,360px);border-radius:18px;padding:30px 22px;cursor:pointer;font:inherit;border:0;white-space:pre-line}
+[hidden]{display:none!important}
+body{background:#14213d}#r{width:220px;height:220px;border-radius:50%;background:conic-gradient(#ff8fa8 0 60deg,#ffd93d 0 120deg,#5aa9ff 0 180deg,#b98cff 0 240deg,#6fd6a4 0 300deg,#ffa45c 0);transition:transform 2.5s cubic-bezier(.15,.8,.2,1)}button{font:inherit;border:0;border-radius:99px;padding:10px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1 style="font-weight:400;margin:0">Nuestra próxima cita</h1><div>▼</div><div id="r"></div><p id="m" aria-live="polite" style="min-height:4em;max-width:20rem"></p><button id="b">Girar</button>
+<script>
+const $=i=>document.getElementById(i);
+const d=["Ver la misma película en videollamada", "Cocinar lo mismo cada quien y comer juntos", "Escuchar una canción que elija cada uno", "Jugar algo en línea", "Contarnos tres cosas bonitas del día", "Ver la luna al mismo tiempo"];let a=0;$('b').onclick=()=>{const i=Math.floor(Math.random()*6);a+=1440+((330-i*60-a)%360+360)%360;$('r').style.transform=`rotate(${a}deg)`;$('b').disabled=true;$('m').textContent='';setTimeout(()=>{$('m').textContent=d[i];$('b').disabled=false},2600)};
+</script>
+</body>
+</html>
